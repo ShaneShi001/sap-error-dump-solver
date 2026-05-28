@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SAP Error/Dump Solver</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="input-pane">
+        <header>
+          <p class="eyebrow">SAP Support Triage</p>
+          <h1>SAP Error/Dump Solver</h1>
+        </header>
+
+        <label class="field">
+          <span>SAP error / dump details</span>
+          <textarea id="details" spellcheck="false" placeholder="粘贴 ST22 short dump、SM21、SLG1、job log、Fiori/OData error、HANA trace、SAP cloud error 等..."></textarea>
+        </label>
+
+        <label class="field">
+          <span>截图 / 图片识别</span>
+          <input id="images" class="file-input" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+          <span class="hint">支持 SAP GUI、ST22、Fiori、HANA Cockpit、日志截图。最多 4 张，每张 4MB 内。</span>
+        </label>
+        <div id="imagePreview" class="image-preview"></div>
+
+        <label class="field">
+          <span>系统信息</span>
+          <textarea id="systemInfo" class="small" spellcheck="false" placeholder="SAP_BASIS/S4CORE 版本、产品、SID/client、DB、kernel、影响范围、最近变更、已尝试步骤..."></textarea>
+        </label>
+
+        <div class="safety-box">
+          不要在这里输入 S-user 密码。本工具只生成 SAP4ME case 草稿并打开官方页面，登录和提交请在 SAP4ME 完成。
+        </div>
+
+        <div class="actions">
+          <button id="solveBtn" type="button">检索并分析</button>
+          <button id="sampleBtn" type="button" class="secondary">填入示例</button>
+        </div>
+      </section>
+
+      <section class="result-pane">
+        <div id="status" class="status">等待输入。</div>
+        <div id="result" class="result empty"></div>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
